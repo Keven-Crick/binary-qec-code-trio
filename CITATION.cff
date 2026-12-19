@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Binary QEC Record Trio: Exact Certificates for [[255,233,5]]_2, [[256,232,5]]_2 and [[127,101,6]]_2"
+version: 1.0.0
+date-released: 2026-12-19
+doi: 10.5281/zenodo.25416220
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/binary-qec-record-trio"
+type: software
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+    email: kevencrick@icloud.com

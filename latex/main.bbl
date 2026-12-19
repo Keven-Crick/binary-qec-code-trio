@@ -1,0 +1,42 @@
+\begin{thebibliography}{1}
+
+\bibitem{BierbrauerEdel2000}
+J{\"u}rgen Bierbrauer and Yves Edel.
+\newblock Quantum twisted codes.
+\newblock {\em Journal of Combinatorial Designs}, 8(3):174--188, 2000.
+\newblock
+  \url{https://doi.org/10.1002/(SICI)1520-6610(2000)8:3<174::AID-JCD3>3.0.CO;2-T}.
+
+\bibitem{CRSS1998}
+A.~R. Calderbank, E.~M. Rains, P.~W. Shor, and N.~J.~A. Sloane.
+\newblock Quantum error correction via codes over {GF}(4).
+\newblock {\em IEEE Transactions on Information Theory}, 44(4):1369--1387,
+  1998.
+\newblock \url{https://doi.org/10.1109/18.681315}.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+\newblock \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{Girard2026}
+Marin Girard.
+\newblock Random encoders and expurgation improve 1,873 entries of the {Grassl}
+  qubit code tables, 2026.
+\newblock arXiv:2611.08744v2.
+
+\bibitem{Lu2026}
+Liangdong Lu, Ruipan Yang, Yang Liu, Qiang Fu, and Guanmin Guo.
+\newblock Hermitian hulls of cyclic codes and exact dual distances of extended
+  linear codes, 2026.
+\newblock arXiv:2607.12242v3.
+
+\bibitem{Marchesi2026}
+Marco Marchesi.
+\newblock Breaking 72 records in {Grassl}'s quantum code tables on a laptop via
+  subset-exact expurgation, 2026.
+\newblock Zenodo preprint, \url{https://doi.org/10.5281/zenodo.25215058}.
+
+\end{thebibliography}

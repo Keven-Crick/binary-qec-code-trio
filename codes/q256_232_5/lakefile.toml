@@ -1,0 +1,10 @@
+name = "orbit"
+defaultTargets = ["Orbit", "Audit"]
+[[lean_lib]]
+name = "Instance"
+[[lean_lib]]
+name = "Quantum"
+[[lean_lib]]
+name = "Orbit"
+[[lean_lib]]
+name = "Audit"

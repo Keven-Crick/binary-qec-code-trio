@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{url}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\code}[3]{[[#1,#2,#3]]_2}
+
+\title{Exact Certificates for Three Pure Binary Stabilizer Codes:\\
+$\code{255}{233}{5}$, $\code{256}{232}{5}$ and $\code{127}{101}{6}$}
+\author{Keven Crick\\Independent Researcher\\ORCID 0009-0005-1705-5205}
+\date{Version 1.0.0, 19 December 2026\\ Zenodo DOI 10.5281/zenodo.25416220}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give exact, reproducible certificates for three pure binary stabilizer codes with parameters
+$\code{255}{233}{5}$, $\code{256}{232}{5}$ and $\code{127}{101}{6}$. Each certificate
+is a finite computation over $\F_2$: syndrome-ball injectivity gives purity and a lower bound on
+the distance, and an explicit logical operator gives the matching upper bound. For
+$\code{256}{232}{5}$ the computation is carried out as a pure-\texttt{Init} Lean~4.37.0
+development. Independent verifiers and planted-failure controls accompany each code.
+Priority is unassessed: the comparison uses a dated 2026-12-19 snapshot of open-access
+sources and makes no claim about any official code table.
+\end{abstract}
+
+\section{Scope and contribution types}
+Three codes are certified. They differ in what is new and what is credited, so each is labelled
+with one of four contribution types.
+\begin{itemize}\itemsep0pt
+\item $\code{255}{233}{5}$: \emph{Original Discovery candidate}, together with independent verification.
+\item $\code{256}{232}{5}$: \emph{Formalization} of a finite instance, with an instance-specific synchronization certificate.
+\item $\code{127}{101}{6}$: \emph{Rediscovery + Extension}: the mechanism is that of Lu et al.~\cite{Lu2026}, applied to a new parameter set.
+\end{itemize}
+The leverage across the three is shared method: one symplectic syndrome-ball argument, one witness check,
+and the same family of failure controls. Comparisons below use Markus Grassl's code tables
+(codetables.de, snapshot of 2026-12-19) and open-access arXiv and Zenodo records of the same date.
+Paywalled journals and Yves Edel's tables were not exhaustively checked. \textbf{Priority is unassessed.}
+
+\section{Method}\label{sec:method}
+An $[[n,k,d]]_2$ stabilizer code is given by $m=n-k$ commuting rows $(x\,|\,z)\in\F_2^{2n}$.
+The syndrome of a Pauli $e=(a\,|\,b)$ is the vector of symplectic products $\langle e,r_i\rangle=a\cdot z_i+b\cdot x_i$.
+The code has distance $d$ when the smallest weight of an element of the normalizer $S^{\perp}$ outside the
+stabilizer $S$ is $d$. It is \emph{pure} when $S$ has no nonzero element of weight below $d$.
+Three elementary facts are used.
+\begin{enumerate}\itemsep0pt
+\item \emph{Ball lemma.} If all Paulis of weight at most $t$ have pairwise distinct syndromes, then $S^{\perp}$ has no
+nonzero element of weight at most $2t$: such an element splits into two Paulis of weight at most $t$ with equal syndrome.
+Hence the code is pure up to weight $2t$ and $d\ge 2t+1$.
+\item \emph{Exhaustive check.} Testing every Pauli of weight at most $w$ against the checks decides directly whether
+$S^{\perp}$ has a nonzero element of weight at most $w$.
+\item \emph{Witness.} A Pauli of weight $d$ that commutes with all rows and lies outside $\mathrm{rowspace}(S)$
+gives $d_{\min}\le d$. The row-space test is Gaussian elimination over $\F_2$.
+\end{enumerate}
+Every verifier recomputes rank, so $k=n-\operatorname{rank}$ is checked and not assumed.
+
+\section{$\code{255}{233}{5}$}
+The code has $n=255$ and $22$ independent binary checks. The primitive quaternary quantum BCH code of length $255$ has
+parameters $\code{255}{231}{5}$; the present code has two more logical qubits. Over $\F_4$, every
+Hermitian self-orthogonal cyclic code of length $255$ has an even number of check cosets, because the three
+singleton cyclotomic cosets are self-conjugate and all other cosets come in conjugate pairs of even size.
+This rules out $k\equiv 3\pmod 4$ in the cyclic family and explains why a code with $22$ binary checks is not a cyclic code
+of that length. The code here comes from a $3$-quasi-cyclic construction on three orbits of length $85$, which places an isotropic vector on the fixed singleton coset and so avoids this parity wall.
+
+\textbf{Certification.} The $\F_2$ verifier (C++20, standard library only) finds zero commutation errors and rank $22$, so $k=233$.
+\begin{itemize}\itemsep0pt
+\item \emph{Purity and $d\ge 5$.} All $1+3\cdot 255+9\binom{255}{2}=292{,}231$ Paulis of weight at most $2$ have distinct
+syndromes in a direct-indexed table of $2^{22}$ slots (Ball lemma with $t=2$).
+\item \emph{Exhaustive confirmation.} All $14{,}011{,}014{,}780$ Paulis of weight $1$ to $4$
+($74{,}032{,}875$ of weight at most three and $81\binom{255}{4}=13{,}936{,}981{,}905$ of weight four) are tested; none lies in $S^{\perp}$.
+\item \emph{Upper bound.} The weight-five Pauli $X_0X_1Y_8Y_{161}X_{178}$ commutes with all checks and is outside $S$,
+so $d=5$.
+\end{itemize}
+\textbf{Controls.} The same program certifies the Steane code $\code{7}{1}{3}$ and a Golay-derived $\code{23}{1}{7}$.
+Dropping check number zero yields a logical operator of weight at most four (a planted failure that is detected),
+a flipped check bit breaks commutation, and a stabilizer row is rejected as a logical witness.
+Table~\ref{tab:c255} lists the computed quantities.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lr}
+\toprule
+Quantity & Value\\
+\midrule
+Binary checks, rank & 22, 22\\
+Syndrome ball, radius 2 & 292,231 distinct\\
+Paulis of weight 1--4 tested & 14,011,014,780\\
+Normalizer elements found & 0\\
+Weight-5 logical witness & valid\\
+\bottomrule
+\end{tabular}
+\caption{Verified quantities for $\code{255}{233}{5}$.}\label{tab:c255}
+\end{table}
+
+\section{$\code{256}{232}{5}$}
+This code has $n=256$ and $24$ checks, with a block structure of order $85$ on the coordinates.
+The certificate is a pure-\texttt{Init} Lean~4.37.0 development \cite{deMouraUllrich2021}: no Mathlib, no \texttt{sorry},
+no added axioms. The check masks are data in \texttt{Instance.lean}, which is byte-identical to the file the checks were generated into.
+
+\textbf{Order-85 synchronization.} Syndromes of single-site errors are analyzed in exponent coordinates. A byte-wise clock
+advances by one modulo $85$ on a nonzero byte, and zero stays zero. Each orbit of radius-two errors is normalized by advancing
+by minus its clock, which removes within-orbit collisions. This leaves $3{,}469$ normalized keys, and the
+proof checks that distinct keys are separated, so that equal raw syndromes imply equal normalized keys.
+
+\textbf{Theorem content.} \texttt{Orbit.exactCertificate} bundles: commutation of all checks and a right inverse
+(so $k=256-24=232$); purity through weight four, using the Ball lemma with a support-partition argument; and two
+anticommuting weight-five operators that commute with all checks, which bounds $d\le 5$.
+\texttt{Audit.lean} prints the axioms of $33$ public theorems; all use only standard axioms.
+The independent script \texttt{validate.py} recomputes the number of orbit keys ($3{,}469$) and the number of
+absolute syndromes ($294{,}529$) by orbit minima and by direct enumeration.
+During development, five mutated copies of the instance were each rejected by the checks and the true instance was accepted;
+those mutants are not shipped.
+
+\textbf{Boundary.} The Lean theorems concern the finite predicates on packed masks. The mapping from masks to Pauli operators,
+the support partition, the rule $k=n-\operatorname{rank}$ and the anticommutation criterion are standard semantics documented in comments;
+they are not a formalization of an abstract Hilbert space. The method family is that of
+\cite{CRSS1998,BierbrauerEdel2000}. The work of Lu et al.~\cite{Lu2026} is related work only and is not the construction here.
+
+\section{$\code{127}{101}{6}$}
+The check matrix is a $13\times 127$ matrix $H_4$ over $\F_4$ whose binary expansion has $26$ rows, so $k=127-26=101$.
+It is a one-coordinate Hermitian-hull extension of a $2$-quasi-cyclic code of length $126$ with $m=63$,
+using four conjugate-reciprocal pairs of degree-three cyclotomic cosets together with one fixed row.
+The extension mechanism is the one of Theorem~3.15 of Lu et al.~\cite{Lu2026}; this work credits that theorem and does not claim the mechanism.
+
+\textbf{Certification} (standard library only; two independent routes).
+\begin{itemize}\itemsep0pt
+\item \emph{Basic checks.} Zero non-commuting pairs among the $26$ binary rows, exact $\F_2$ rank $26$, Hermitian self-orthogonality
+$H_4H_4^{\dagger}=0$ and $127$ distinct projective columns.
+\item \emph{Route A, Ball lemma and orbit argument.} All $1+3\cdot127+9\binom{127}{2}=72{,}391$ Paulis of weight at most $2$ have distinct
+syndromes, so $d\ge 5$ and the code is pure to weight four. The verifier checks directly on $H_4$ that the shift $\sigma_{63}$ of the two orbits
+of length $63$ and scalar multiplication by $\omega$ preserve the stabilizer. Any normalizer element of weight five can then be moved so that it
+has $X$ on one of three orbit representatives. It splits into a weight-three part anchored there and a weight-two part, and the
+$3\binom{126}{2}\cdot 9=212{,}625$ anchored weight-three Paulis are tested against the radius-two ball: no collision, so there is no weight-five element and $d\ge 6$.
+\item \emph{Route B, full enumeration.} All $4^{13}=67{,}108{,}864$ codewords of the Hermitian dual are enumerated, giving a
+$[127,13,64]_4$ code. The MacWilliams transform gives the integer weight distribution
+$A_1=\dots=A_5=0$, $A_6=60{,}039$ of the normalizer code, independently confirming $d=6$ and purity.
+\item \emph{Upper bound.} The weight-six operator $X_0X_{13}X_{77}Y_{80}Z_{108}Z_{110}$ commutes with all rows and is outside $S$.
+\item \emph{Not CSS-equivalent in the tested sense.} An exact affine and determinant test over $\F_2$ finds only the two scalar solutions and no rank-one idempotent,
+so the code is certified not to be equivalent to a CSS code under the tested local Clifford class (non-LC-CSS).
+\end{itemize}
+Four tamper controls (duplicated column, flipped check bit, altered witness, punctured Gram rank) are rejected as designed.
+The whole run takes about one second.
+
+\section{Placement and limits}
+At the 2026-12-19 snapshot of codetables.de, $(n,k)=(255,233)$ lists a lower bound of $4$; $(256,232)$ lists $4$ to $6$; and
+$(127,101)$ lists $5$ to $8$. The standard propagation rules (subcode, extension, puncturing, shortening) do not produce the three codes
+from neighbouring tabulated entries that the snapshot shows. Related recent work on table improvements includes
+Girard~\cite{Girard2026} and Marchesi~\cite{Marchesi2026}. Both were checked for $(256,232,5)$ with no matching entry; a complete check of either source at the other two parameter sets is not claimed, and the search is
+limited to open-access sources of the snapshot date. \textbf{Priority is unassessed}, no claim of an official table update is made,
+and nothing was submitted to any table or journal.
+The certificates are statements about finite computations on the shipped matrices. They say nothing about decoders, noise models or hardware.
+
+\section{Reproducibility}
+The release contains one folder per code, a root \texttt{SHA256SUMS}, and commands in the \texttt{README}. The $\code{255}{233}{5}$ verifier needs a C++20 compiler and takes seconds;
+the $\code{127}{101}{6}$ verifier needs only Python~3; the $\code{256}{232}{5}$ development needs Lean 4.37.0. Results were obtained on both x86\_64 and aarch64.
+
+\appendix
+\section{Claim-to-artifact traceability}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\toprule
+Claim & Artifact\\
+\midrule
+$\code{255}{233}{5}$: $22$ checks, rank $22$, $k=233$ & \texttt{codes/q255\_233\_5/q255\_233\_5\_code.json}, \texttt{gf2\_recert.cpp}\\
+Radius-2 ball $292{,}231$ distinct; $14{,}011{,}014{,}780$ Paulis tested & \texttt{verify\_255\_233\_5.py} (prints counts)\\
+Weight-5 witness and controls & \texttt{verify\_255\_233\_5.py} (witness, Steane, Golay, drop-row, tamper)\\
+$\code{256}{232}{5}$: $24$ checks, $k=232$, $d=5$, pure & \texttt{Orbit.exactCertificate} in \texttt{Orbit.lean}; data in \texttt{Instance.lean}\\
+$33$ theorems on standard axioms & \texttt{Audit.lean} output\\
+$3{,}469$ keys, $294{,}529$ absolute syndromes & \texttt{validate.py}\\
+$\code{127}{101}{6}$: $k=101$, Hermitian self-orthogonal & \texttt{verify\_127\_101\_6.py}, \texttt{q127\_101\_6\_code.json}\\
+$72{,}391$ ball, $212{,}625$ anchored checks, $A_6=60{,}039$ & \texttt{verify\_127\_101\_6.py} (output line)\\
+Weight-6 witness; non-CSS test; tamper controls & \texttt{verify\_127\_101\_6.py}\\
+File integrity of the release & root \texttt{SHA256SUMS}\\
+\bottomrule
+\end{tabular}
+\caption{Each claim in the text maps to one artifact in the release.}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
