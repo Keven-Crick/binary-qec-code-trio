@@ -1,6 +1,6 @@
 {
-  "title": "Binary QEC Record Trio: Exact Certificates for [[255,233,5]]_2, [[256,232,5]]_2 and [[127,101,6]]_2",
-  "description": "Version 1.0.0. Three pure binary stabilizer codes with exact distance certificates: [[255,233,5]]_2 (exhaustive check of all 14,011,014,780 Paulis of weight 1-4 plus a weight-5 logical witness), [[256,232,5]]_2 (pure-Init Lean 4.37.0 certificate) and [[127,101,6]]_2 (exact weight-3 orbit argument and full 4^13 dual enumeration). Includes independent verifiers and a LaTeX preprint. Priority is unassessed; dated 2026-12-19 open-access snapshot, no claim of an official code-table update.",
+  "title": "Binary QEC Code Trio: Exact Certificates for [[255,233,5]]_2, [[256,232,5]]_2 and [[127,101,6]]_2",
+  "description": "Version 1.0.1. Three pure binary stabilizer codes with exact distance certificates: [[255,233,5]]_2 (exhaustive check of all 14,011,014,780 Paulis of weight 1-4 plus a weight-5 logical witness), [[256,232,5]]_2 (pure-Init Lean 4.37.0 certificate) and [[127,101,6]]_2 (exact weight-3 orbit argument and full 4^13 dual enumeration). Includes independent verifiers and a LaTeX preprint. Priority is unassessed; dated 2026-12-19 open-access snapshot, no claim of an official code-table update.",
   "creators": [{"name": "Crick, Keven", "affiliation": "Independent Researcher", "orcid": "0009-0005-1705-5205"}],
   "upload_type": "publication",
   "publication_type": "preprint",
