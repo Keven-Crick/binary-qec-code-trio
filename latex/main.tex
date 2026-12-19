@@ -63,9 +63,9 @@ Every verifier recomputes rank, so $k=n-\operatorname{rank}$ is checked and not 
 \section{$\code{255}{233}{5}$}
 The code has $n=255$ and $22$ independent binary checks. The primitive quaternary quantum BCH code of length $255$ has
 parameters $\code{255}{231}{5}$; the present code has two more logical qubits. Over $\F_4$, every
-Hermitian self-orthogonal cyclic code of length $255$ has an even number of check cosets, because the three
-singleton cyclotomic cosets are self-conjugate and all other cosets come in conjugate pairs of even size.
-This rules out $k\equiv 3\pmod 4$ in the cyclic family and explains why a code with $22$ binary checks is not a cyclic code
+Hermitian self-orthogonal cyclic code of length $255$ has an even $\F_4$-check count $s$ (so $2s\equiv 0\pmod 4$ binary checks), because the three
+singleton $4$-cyclotomic cosets mod $255$ are self-conjugate and every non-self-conjugate coset has even size ($2$ or $4$).
+Since $255\equiv 3\pmod 4$, this forces $k = 255 - 2s \equiv 3\pmod 4$ in the cyclic family (as in the cyclic BCH code $k=231$) and rules out $k\equiv 1\pmod 4$, explaining why a code with $22$ binary checks ($k=233$) is not a cyclic code
 of that length. The code here comes from a $3$-quasi-cyclic construction on three orbits of length $85$, which places an isotropic vector on the fixed singleton coset and so avoids this parity wall.
 
 \textbf{Certification.} The $\F_2$ verifier (C++20, standard library only) finds zero commutation errors and rank $22$, so $k=233$.
@@ -114,8 +114,8 @@ anticommuting weight-five operators that commute with all checks, which bounds $
 \texttt{Audit.lean} prints the axioms of $33$ public theorems; all use only standard axioms.
 The independent script \texttt{validate.py} recomputes the number of orbit keys ($3{,}469$) and the number of
 absolute syndromes ($294{,}529$) by orbit minima and by direct enumeration.
-During development, five mutated copies of the instance were each rejected by the checks and the true instance was accepted;
-those mutants are not shipped.
+During verification, five file-level false proposition checks (importing \texttt{Orbit} against the untouched package sources, including a complemented right-inverse table check) were each rejected by Lean while an add-only true control compiled;
+those test files are not shipped.
 
 \textbf{Boundary.} The Lean theorems concern the finite predicates on packed masks. The mapping from masks to Pauli operators,
 the support partition, the rule $k=n-\operatorname{rank}$ and the anticommutation criterion are standard semantics documented in comments;
@@ -125,7 +125,7 @@ they are not a formalization of an abstract Hilbert space. The method family is 
 \section{$\code{127}{101}{6}$}
 The check matrix is a $13\times 127$ matrix $H_4$ over $\F_4$ whose binary expansion has $26$ rows, so $k=127-26=101$.
 It is a one-coordinate Hermitian-hull extension of a $2$-quasi-cyclic code of length $126$ with $m=63$,
-using four conjugate-reciprocal pairs of degree-three cyclotomic cosets together with one fixed row.
+using four degree-three cyclotomic cosets (one from each of four conjugate-reciprocal pairs) together with one fixed row.
 The extension mechanism is the one of Theorem~3.15 of Lu et al.~\cite{Lu2026}; this work credits that theorem and does not claim the mechanism.
 
 \textbf{Certification} (standard library only; two independent routes).
