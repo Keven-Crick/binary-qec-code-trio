@@ -93,10 +93,15 @@ Syndrome ball, radius 2 & 292,231 distinct\\
 Paulis of weight 1--4 tested & 14,011,014,780\\
 Normalizer elements found & 0\\
 Weight-5 logical witness & valid\\
+MacWilliams $B_0 \dots B_6$ & $1, 0, 0, 0, 0, 511{,}071, 62{,}819{,}250$\\
+Min.\ nontrivial stabilizer weight & 164 (255 elements, rank 20)\\
+Min-max / min-total basis weight & 166 / 3,612 ($20{\times}164 + 2{\times}166$)\\
 \bottomrule
 \end{tabular}
-\caption{Verified quantities for $\code{255}{233}{5}$.}\label{tab:c255}
+\caption{Verified quantities for $\code{255}{233}{5}$ (including the v1.0.2 clean-room MacWilliams and stabilizer-weight audit).}\label{tab:c255}
 \end{table}
+
+\textbf{Independent MacWilliams and stabilizer-weight audit (v1.0.2).} A clean-room C++20 re-verification (identical across \texttt{x86\_64} and \texttt{aarch64} under both \texttt{-O3} and \texttt{ASan+UBSan}) independently confirms $d=5$ via the exact \texttt{\_\_int128} quantum MacWilliams transform of the full $2^{22}$ stabilizer weight enumerator ($B_0 \dots B_6 = [1, 0, 0, 0, 0, 511{,}071, 62{,}819{,}250]$). Enumerating all $4{,}194{,}303$ non-identity stabilizers by three agreeing routes (Gray-code oracle, $11{+}11$ half-span, and $16{,}453$ orbits under an order-255 block-cyclic Pauli-cycling automorphism; spectrum SHA-256 \texttt{752bd20a\ldots}) shows that every nontrivial stabilizer has even weight in $\{164, 166, \dots, 216\}$, with $255$ elements of weight $164$ (rank $20$), $0$ of weight $165$, and $1{,}020$ of weight $166$ (completing rank $22$). By the vector-matroid greedy theorem, the minimum total generating-basis weight over all bases of $S$ is $20{\times}164 + 2{\times}166 = 3{,}612$ (minimum maximum check weight $166$): $\code{255}{233}{5}$ is a high-rate \emph{dense} stabilizer code, not a sparse qLDPC code.
 
 \section{$\code{256}{232}{5}$}
 This code has $n=256$ and $24$ checks, with a block structure of order $85$ on the coordinates.

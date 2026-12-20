@@ -20,6 +20,13 @@ Compounding Leverage: the same GF(2) symplectic verifier pattern (syndrome ball 
 exhaustive low-weight check plus witness) is reused across codes, and the Lean
 certificate replaces large collision tables with a checked order-85 transversal.
 
+## v1.0.2 Independent MacWilliams & Stabilizer-Weight Addendum (`[[255, 233, 5]]_2`)
+
+An independent clean-room C++20 re-verification (byte-identical on `x86_64` and `aarch64`, `-O3 == ASan+UBSan`) confirms exact `d = 5` by a third route — the exact `__int128` quantum MacWilliams transform of the full `2^22` stabilizer weight enumerator, giving `B_0..B_6 = [1, 0, 0, 0, 0, 511071, 62819250]` — and enumerates all `4,194,303` non-identity stabilizers via three agreeing routes (Gray code, `11+11` half-span, and `16,453` orbits under a verified order-255 block-cyclic Pauli-cycling automorphism; `spectrum_sha256 = 752bd20a…`):
+
+- Every nontrivial stabilizer has even weight in `{164, 166, …, 216}` (`255` elements of weight `164` spanning rank `20`, `0` of weight `165`, and `1,020` of weight `166` completing rank `22`).
+- By the vector-matroid greedy theorem, across **all** bases of `S` the globally optimal basis has `min_total_basis_weight = 3,612` (`20 x 164 + 2 x 166`) and `min_max_basis_weight = 166`. Thus `[[255, 233, 5]]_2` is explicitly a high-rate **dense** stabilizer code, not a sparse qLDPC code.
+
 ## Verify
 
 ```
