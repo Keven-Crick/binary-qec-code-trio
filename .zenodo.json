@@ -1,6 +1,6 @@
 {
   "title": "Binary QEC Code Trio: Exact Certificates for [[255,233,5]]_2, [[256,232,5]]_2 and [[127,101,6]]_2",
-  "description": "Version 1.0.2. Exact distance certificates and independent verifiers for three pure binary stabilizer codes: [[255,233,5]]_2, [[256,232,5]]_2 (pure-Init Lean 4.37.0), and [[127,101,6]]_2. Version 1.0.2 adds an independent dual-ISA clean-room C++20 quantum MacWilliams transform (B_0..B_6 = 1,0,0,0,0,511071,62819250) and full 4,194,303-stabilizer check-weight audit for [[255,233,5]]_2 (minimum nontrivial weight 164, globally optimal basis min-max weight 166, total weight 3,612; explicitly noting it is a dense stabilizer code, not sparse qLDPC). Priority is unassessed.",
+  "description": "Version 1.0.3. Exact distance certificates and independent verifiers for three pure binary stabilizer codes: [[255,233,5]]_2, [[256,232,5]]_2 (pure-Init Lean 4.37.0), and [[127,101,6]]_2. Version 1.0.2 adds an independent dual-ISA clean-room C++20 quantum MacWilliams transform (B_0..B_6 = 1,0,0,0,0,511071,62819250) and full 4,194,303-stabilizer check-weight audit for [[255,233,5]]_2 (minimum nontrivial weight 164, globally optimal basis min-max weight 166, total weight 3,612; explicitly noting it is a dense stabilizer code, not sparse qLDPC). Priority is unassessed. Version 1.0.3 updates the compiled PDF title page with the exact Version 1.0.3 header and pre-reserved Zenodo DOI.",
   "creators": [
     {
       "name": "Crick, Keven",
@@ -19,5 +19,5 @@
     "Lean 4",
     "exact verification"
   ],
-  "version": "1.0.2"
+  "version": "1.0.3"
 }

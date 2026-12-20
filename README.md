@@ -1,6 +1,6 @@
 # Binary QEC Code Trio
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25447125.svg)](https://doi.org/10.5281/zenodo.25447125)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449811.svg)](https://doi.org/10.5281/zenodo.25449811)
 
 Exact distance certificates and independent verifiers for three pure binary stabilizer
 codes, with a short LaTeX preprint (`latex/main.pdf`).
@@ -20,7 +20,7 @@ Compounding Leverage: the same GF(2) symplectic verifier pattern (syndrome ball 
 exhaustive low-weight check plus witness) is reused across codes, and the Lean
 certificate replaces large collision tables with a checked order-85 transversal.
 
-## v1.0.2 Independent MacWilliams & Stabilizer-Weight Addendum (`[[255, 233, 5]]_2`)
+## v1.0.3 Independent MacWilliams & Stabilizer-Weight Addendum (`[[255, 233, 5]]_2`)
 
 An independent clean-room C++20 re-verification (byte-identical on `x86_64` and `aarch64`, `-O3 == ASan+UBSan`) confirms exact `d = 5` by a third route — the exact `__int128` quantum MacWilliams transform of the full `2^22` stabilizer weight enumerator, giving `B_0..B_6 = [1, 0, 0, 0, 0, 511071, 62819250]` — and enumerates all `4,194,303` non-identity stabilizers via three agreeing routes (Gray code, `11+11` half-span, and `16,453` orbits under a verified order-255 block-cyclic Pauli-cycling automorphism; `spectrum_sha256 = 752bd20a…`):
 
@@ -66,4 +66,4 @@ sha256sum --strict -c SHA256SUMS
 ## Citation and license
 
 Keven Crick, Independent Researcher, ORCID 0009-0005-1705-5205.
-Cite via `CITATION.cff` (doi 10.5281/zenodo.25447125). Apache-2.0, see `LICENSE`.
+Cite via `CITATION.cff` (doi 10.5281/zenodo.25449811). Apache-2.0, see `LICENSE`.
