@@ -1,6 +1,6 @@
 # Binary QEC Code Trio
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25416612.svg)](https://doi.org/10.5281/zenodo.25416612)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25447125.svg)](https://doi.org/10.5281/zenodo.25447125)
 
 Exact distance certificates and independent verifiers for three pure binary stabilizer
 codes, with a short LaTeX preprint (`latex/main.pdf`).
@@ -66,4 +66,4 @@ sha256sum --strict -c SHA256SUMS
 ## Citation and license
 
 Keven Crick, Independent Researcher, ORCID 0009-0005-1705-5205.
-Cite via `CITATION.cff` (doi 10.5281/zenodo.25416612). Apache-2.0, see `LICENSE`.
+Cite via `CITATION.cff` (doi 10.5281/zenodo.25447125). Apache-2.0, see `LICENSE`.

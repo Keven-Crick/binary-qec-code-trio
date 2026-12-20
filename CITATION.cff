@@ -3,7 +3,7 @@ message: "If you use this work, please cite it as below."
 title: "Binary QEC Code Trio: Exact Certificates for [[255,233,5]]_2, [[256,232,5]]_2 and [[127,101,6]]_2"
 version: 1.0.2
 date-released: 2026-12-20
-doi: 10.5281/zenodo.25416612
+doi: 10.5281/zenodo.25447125
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/binary-qec-code-trio"
 type: software
